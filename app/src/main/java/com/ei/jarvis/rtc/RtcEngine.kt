@@ -3,8 +3,12 @@ package com.ei.jarvis.rtc
 import android.content.Context
 
 /**
- * Mock RTC engine for development and testing
- * Note: Replace with actual VolcEngine RTC implementation when SDK is available
+ * RTC Engine interface and mock implementation
+ *
+ * To integrate VolcEngine RTC:
+ * 1. Add the SDK dependency when a compatible version is available
+ * 2. Replace this implementation with the real VolcEngine RTC code
+ *    (see example in ../VolcEngineRTC/Android/APIExample/...)
  */
 class RtcEngine {
 
@@ -16,63 +20,76 @@ class RtcEngine {
     private var userId: String = ""
 
     /**
-     * Initialize RTC engine (mock - no-op)
+     * Initialize RTC engine
      */
     fun initialize(context: Context, appId: String) {
         this.appId = appId
         updateState(CallState.IDLE)
+
+        // TODO: Initialize real VolcEngine RTC engine here
+        // Example:
+        // val config = EngineConfig()
+        // config.context = context
+        // config.appID = appId
+        // rtcEngine = RTCEngine.createRTCEngine(config, eventHandler)
     }
 
     /**
-     * Join RTC room (mock)
+     * Join RTC room
      */
     fun joinRoom(roomId: String, token: String, userId: String) {
         this.roomId = roomId
         this.userId = userId
         updateState(CallState.CONNECTING)
 
-        // Simulate async join
+        // Simulate async join - replace with real RTC call
         Thread {
             Thread.sleep(1000)
             updateState(CallState.CONNECTED)
             eventHandler?.onJoinRoomSuccess(roomId, userId)
         }.start()
+
+        // Real implementation would be:
+        // rtcRoom = rtcEngine.createRTCRoom(roomId)
+        // rtcRoom.joinRoom(token, userInfo, roomConfig)
     }
 
     /**
-     * Leave RTC room (mock)
+     * Leave RTC room
      */
     fun leaveRoom() {
         updateState(CallState.IDLE)
         eventHandler?.onLeaveRoom()
+
+        // Real: rtcRoom.leaveRoom()
     }
 
     /**
-     * Start video capture (mock - no-op)
+     * Start video capture
      */
     fun startCapture() {
-        // Mock - would start camera in real implementation
+        // Real: rtcEngine.startVideoCapture()
     }
 
     /**
-     * Stop video capture (mock - no-op)
+     * Stop video capture
      */
     fun stopCapture() {
-        // Mock - would stop camera in real implementation
+        // Real: rtcEngine.stopVideoCapture()
     }
 
     /**
-     * Start microphone (mock - no-op)
+     * Start microphone
      */
     fun startMicrophone() {
-        // Mock - would start mic in real implementation
+        // Real: rtcEngine.startAudioCapture()
     }
 
     /**
-     * Stop microphone (mock - no-op)
+     * Stop microphone
      */
     fun stopMicrophone() {
-        // Mock - would stop mic in real implementation
+        // Real: rtcEngine.stopAudioCapture()
     }
 
     /**
@@ -95,10 +112,11 @@ class RtcEngine {
     }
 
     /**
-     * Release resources (mock)
+     * Release resources
      */
     fun release() {
         updateState(CallState.IDLE)
+        // Real: RTCEngine.destroyRTCEngine()
     }
 
     private fun updateState(newState: CallState) {

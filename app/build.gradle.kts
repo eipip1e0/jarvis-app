@@ -33,6 +33,12 @@ android {
     buildFeatures {
         compose = true
     }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
+    }
 }
 
 dependencies {
@@ -54,8 +60,9 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.gson)
 
-    // Note: VolcEngine RTC will be added later with correct Maven repository
-    // For now, using mock implementation
+    // Note: VolcEngine RTC - requires SDK with AndroidX support
+    // Add when compatible version is available:
+    // implementation("com.volcengine:VolcEngineRTC:x.x.x")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
